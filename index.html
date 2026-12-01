@@ -49,7 +49,8 @@
     }
     .menu-column {
       position: relative;
-      z-index: 3;
+      z-index: 10;
+      flex-shrink: 0;
       width: 100%;
       max-width: 285px;
       display: flex;
@@ -126,10 +127,11 @@
     @media (min-width: 768px) {
       body {
         background-color: #09080f;
+        min-height: 100vh;
+        height: 100vh;
         overflow: hidden;
       }
 
-      /* Mesh gradient neon: roz fucsia, cyan electric, lime neon & portocaliu LED */
       .neon-backdrop {
         display: block;
         position: fixed;
@@ -144,7 +146,6 @@
         animation: neonPulse 11s ease-in-out infinite alternate;
       }
 
-      /* Grila geometrica discreta + reflexii stil neon gym */
       .neon-grid {
         display: block;
         position: fixed;
@@ -159,11 +160,11 @@
         -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.25) 20%, rgba(0, 0, 0, 0.95) 85%);
       }
 
-      /* Colajul central nedeformat, cu contur si aura neon eleganta */
       .frame {
         height: 100vh;
-        width: auto;
-        aspect-ratio: 9 / 16;
+        min-height: 100vh;
+        width: calc(100vh * 9 / 16);
+        max-width: 100vw;
         background-size: 100% 100%;
         border-left: 1px solid rgba(255, 255, 255, 0.18);
         border-right: 1px solid rgba(255, 255, 255, 0.18);
@@ -174,7 +175,8 @@
       }
 
       .menu-column {
-        max-width: 260px;
+        width: 260px;
+        max-width: 85%;
         gap: 10px;
       }
       h1 {
@@ -208,4 +210,26 @@
   <main class="frame">
     <div class="menu-column">
       <div class="title-box">
-        <h1>Ava Scott
+        <h1>Ava Scott</h1>
+        <p class="subtitle">25 &bull; North Carolina &bull; Gym &amp; Wellness</p>
+      </div>
+
+      <a href="https://www.fanvue.com/ava-scott" class="btn btn-primary" rel="noopener noreferrer">
+        Exclusive Content &amp; Community
+      </a>
+
+      <a href="https://x.com/itsavascott" class="btn btn-secondary" rel="noopener noreferrer">
+        Follow on X
+      </a>
+
+      <a href="https://www.instagram.com/itsavascott/" class="btn btn-secondary" rel="noopener noreferrer">
+        Instagram
+      </a>
+
+      <div class="footer">
+        &copy; 2026 Ava Scott &bull; All Rights Reserved
+      </div>
+    </div>
+  </main>
+</body>
+</html>
