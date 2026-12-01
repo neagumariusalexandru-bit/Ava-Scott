@@ -35,7 +35,7 @@
       content: "";
       position: fixed;
       inset: 0;
-      background: rgba(12, 10, 16, 0.25);
+      background: rgba(12, 10, 16, 0.22);
       pointer-events: none;
       z-index: 0;
     }
@@ -114,12 +114,18 @@
       color: #c8c2d2;
     }
 
+    /* Doar pe desktop: fundal curat inchis, fara intindere/deformare a pozei */
     @media (min-width: 768px) {
       body {
-        background-size: 100% 100%;
+        background-image: none;
+        background: radial-gradient(circle at 50% 35%, #231d30 0%, #100e14 75%);
+      }
+      body::before {
+        display: none;
       }
       .menu-column {
-        max-width: 240px;
+        max-width: 340px;
+        gap: 13px;
       }
     }
   </style>
