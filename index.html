@@ -19,29 +19,37 @@
       position: relative;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: #121016;
-      background-image: url("bg.jpg");
-      background-position: center center;
-      background-size: cover;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
       color: #f8f7fa;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px 20px;
       overflow-x: hidden;
     }
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: rgba(12, 10, 16, 0.22);
-      pointer-events: none;
-      z-index: 0;
+
+    /* Elemente decorative pentru desktop (ascunse pe mobil) */
+    .neon-backdrop,
+    .neon-grid {
+      display: none;
+    }
+
+    /* Cadrul principal: pe telefon ramane 100% neschimbat */
+    .frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      min-height: 100vh;
+      background-image: url("bg.jpg");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
     }
     .menu-column {
       position: relative;
-      z-index: 1;
+      z-index: 3;
       width: 100%;
       max-width: 285px;
       display: flex;
@@ -114,44 +122,90 @@
       color: #c8c2d2;
     }
 
-    /* Doar pe desktop: fundal curat inchis, fara intindere/deformare a pozei */
+    /* Desktop (>= 768px): colaj central 9:16 + fundal neon funky din paleta pozelor */
     @media (min-width: 768px) {
       body {
-        background-image: none;
-        background: radial-gradient(circle at 50% 35%, #231d30 0%, #100e14 75%);
+        background-color: #09080f;
+        overflow: hidden;
       }
-      body::before {
-        display: none;
+
+      /* Mesh gradient neon: roz fucsia, cyan electric, lime neon & portocaliu LED */
+      .neon-backdrop {
+        display: block;
+        position: fixed;
+        inset: -15%;
+        z-index: 0;
+        background:
+          radial-gradient(circle at 16% 24%, rgba(255, 46, 147, 0.55) 0%, rgba(255, 46, 147, 0) 42%),
+          radial-gradient(circle at 84% 20%, rgba(0, 212, 255, 0.48) 0%, rgba(0, 212, 255, 0) 40%),
+          radial-gradient(circle at 82% 78%, rgba(204, 255, 0, 0.34) 0%, rgba(204, 255, 0, 0) 42%),
+          radial-gradient(circle at 18% 82%, rgba(255, 107, 43, 0.48) 0%, rgba(255, 107, 43, 0) 44%),
+          radial-gradient(circle at 50% 50%, #171226 0%, #08070d 100%);
+        animation: neonPulse 11s ease-in-out infinite alternate;
       }
+
+      /* Grila geometrica discreta + reflexii stil neon gym */
+      .neon-grid {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 46px 46px;
+        mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.25) 20%, rgba(0, 0, 0, 0.95) 85%);
+        -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.25) 20%, rgba(0, 0, 0, 0.95) 85%);
+      }
+
+      /* Colajul central nedeformat, cu contur si aura neon eleganta */
+      .frame {
+        height: 100vh;
+        width: auto;
+        aspect-ratio: 9 / 16;
+        background-size: 100% 100%;
+        border-left: 1px solid rgba(255, 255, 255, 0.18);
+        border-right: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow:
+          -18px 0 65px rgba(255, 46, 147, 0.28),
+          18px 0 65px rgba(0, 212, 255, 0.26),
+          0 0 90px rgba(0, 0, 0, 0.85);
+      }
+
       .menu-column {
-        max-width: 340px;
-        gap: 13px;
+        max-width: 260px;
+        gap: 10px;
+      }
+      h1 {
+        font-size: 1.2rem;
+      }
+      .subtitle {
+        font-size: 0.74rem;
+      }
+      .btn {
+        padding: 13px 14px;
+        font-size: 0.85rem;
+      }
+    }
+
+    @keyframes neonPulse {
+      0% {
+        transform: scale(1) rotate(0deg);
+        filter: saturate(1);
+      }
+      100% {
+        transform: scale(1.06) rotate(2deg);
+        filter: saturate(1.18);
       }
     }
   </style>
 </head>
 <body>
-  <main class="menu-column">
-    <div class="title-box">
-      <h1>Ava Scott</h1>
-      <p class="subtitle">25 &bull; North Carolina &bull; Gym &amp; Wellness</p>
-    </div>
+  <div class="neon-backdrop" aria-hidden="true"></div>
+  <div class="neon-grid" aria-hidden="true"></div>
 
-    <a href="https://www.fanvue.com/ava-scott" class="btn btn-primary" rel="noopener noreferrer">
-      Exclusive Content &amp; Community
-    </a>
-
-    <a href="https://x.com/itsavascott" class="btn btn-secondary" rel="noopener noreferrer">
-      Follow on X
-    </a>
-
-    <a href="https://www.instagram.com/itsavascott/" class="btn btn-secondary" rel="noopener noreferrer">
-      Instagram
-    </a>
-
-    <div class="footer">
-      &copy; 2026 Ava Scott &bull; All Rights Reserved
-    </div>
-  </main>
-</body>
-</html>
+  <main class="frame">
+    <div class="menu-column">
+      <div class="title-box">
+        <h1>Ava Scott
