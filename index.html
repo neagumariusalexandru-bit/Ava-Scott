@@ -19,34 +19,29 @@
       position: relative;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: #121016;
-      color: #f8f7fa;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow-x: hidden;
-    }
-    /* Fundal estompat pe desktop ca sa umple tot ecranul fara benzi negre */
-    .desktop-backdrop {
-      display: none;
-    }
-    /* Cadrul principal: pe telefon ocupa tot ecranul exact ca in captura ta */
-    .frame {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      min-height: 100vh;
       background-image: url("bg.jpg");
       background-position: center center;
       background-size: cover;
       background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: #f8f7fa;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px 20px;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 10, 16, 0.25);
+      pointer-events: none;
+      z-index: 0;
     }
     .menu-column {
       position: relative;
-      z-index: 2;
+      z-index: 1;
       width: 100%;
       max-width: 285px;
       display: flex;
@@ -59,9 +54,9 @@
       width: 100%;
       padding: 14px 16px;
       border-radius: 18px;
-      background: rgba(24, 21, 30, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      background: rgba(24, 21, 30, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
     }
     h1 {
       font-size: 1.3rem;
@@ -95,16 +90,16 @@
     .btn-primary {
       background: #ffffff;
       color: #16131c;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.48);
     }
     .btn-primary:hover {
       background: #f4f1f8;
     }
     .btn-secondary {
-      background: rgba(28, 24, 36, 0.94);
+      background: rgba(28, 24, 36, 0.95);
       color: #f8f7fa;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
     }
     .btn-secondary:hover {
       background: rgba(38, 33, 49, 0.98);
@@ -113,76 +108,43 @@
       margin-top: 4px;
       padding: 7px 14px;
       border-radius: 12px;
-      background: rgba(24, 21, 30, 0.88);
+      background: rgba(24, 21, 30, 0.90);
       border: 1px solid rgba(255, 255, 255, 0.1);
       font-size: 0.72rem;
       color: #c8c2d2;
     }
 
-    /* Doar pe desktop / ecrane late: arata tot colajul intreg pe mijloc + fundal blurat pe restul ecranului */
     @media (min-width: 768px) {
       body {
-        overflow: hidden;
-      }
-      .desktop-backdrop {
-        display: block;
-        position: fixed;
-        inset: -30px;
-        background-image: url("bg.jpg");
-        background-position: center center;
-        background-size: cover;
-        filter: blur(26px) brightness(0.45);
-        z-index: 0;
-      }
-      .frame {
-        height: 100vh;
-        width: auto;
-        aspect-ratio: 9 / 16;
         background-size: 100% 100%;
-        box-shadow: 0 0 80px rgba(0, 0, 0, 0.8);
       }
       .menu-column {
-        max-width: 260px;
-        gap: 10px;
-      }
-      h1 {
-        font-size: 1.2rem;
-      }
-      .subtitle {
-        font-size: 0.74rem;
-      }
-      .btn {
-        padding: 13px 14px;
-        font-size: 0.85rem;
+        max-width: 240px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="desktop-backdrop" aria-hidden="true"></div>
+  <main class="menu-column">
+    <div class="title-box">
+      <h1>Ava Scott</h1>
+      <p class="subtitle">25 &bull; North Carolina &bull; Gym &amp; Wellness</p>
+    </div>
 
-  <main class="frame">
-    <div class="menu-column">
-      <div class="title-box">
-        <h1>Ava Scott</h1>
-        <p class="subtitle">25 &bull; North Carolina &bull; Gym &amp; Wellness</p>
-      </div>
+    <a href="https://www.fanvue.com/ava-scott" class="btn btn-primary" rel="noopener noreferrer">
+      Exclusive Content &amp; Community
+    </a>
 
-      <a href="https://www.fanvue.com/ava-scott" class="btn btn-primary" rel="noopener noreferrer">
-        Exclusive Content &amp; Community
-      </a>
+    <a href="https://x.com/itsavascott" class="btn btn-secondary" rel="noopener noreferrer">
+      Follow on X
+    </a>
 
-      <a href="https://x.com/itsavascott" class="btn btn-secondary" rel="noopener noreferrer">
-        Follow on X
-      </a>
+    <a href="https://www.instagram.com/itsavascott/" class="btn btn-secondary" rel="noopener noreferrer">
+      Instagram
+    </a>
 
-      <a href="https://www.instagram.com/itsavascott/" class="btn btn-secondary" rel="noopener noreferrer">
-        Instagram
-      </a>
-
-      <div class="footer">
-        &copy; 2026 Ava Scott &bull; All Rights Reserved
-      </div>
+    <div class="footer">
+      &copy; 2026 Ava Scott &bull; All Rights Reserved
     </div>
   </main>
 </body>
